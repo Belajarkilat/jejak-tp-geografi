@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Jejak TP Geografi: pentaksiran bilik darjah untuk Geografi Tingkatan 1 DK 2027. Setiap bab menjadi satu perjalanan empat hentian yang dipetakan kepada Tahap Penguasaan 1 hingga 4.">
+<meta name="description" content="Jejak TP Geografi: pentaksiran bilik darjah untuk Geografi Tingkatan 1 DK 2027 dan Tingkatan 2 hingga 5 KSSM. Setiap bab menjadi satu perjalanan berhentian, satu hentian bagi setiap Tahap Penguasaan.">
 <meta name="theme-color" content="#6C35FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#6C35FF" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1141,7 +1141,7 @@ try{ var uD=new URL(location.href); if(uD.searchParams.get("demo")==="cikgu"&&!u
 <script>setTimeout(function(){var e=document.getElementById('ng-pembuka');if(e)e.remove()},2100)</script>
 
 <!-- Sambungan pelayan dan kandungan bab, dimuatkan sebelum aplikasi. -->
-<script src="bab-indeks.js?v=1"></script>
+<script src="bab-indeks.js?v=2"></script>
 <script>
 /* Muat bank soalan SATU bab sahaja (bab terakhir yang dimainkan). Bab lain dimuat bila dipilih.
    Sebelum ini semua 35 bank (~730 KB dimampat) dimuat sekali gus pada kunjungan pertama. */
@@ -1167,7 +1167,7 @@ try{ var uD=new URL(location.href); if(uD.searchParams.get("demo")==="cikgu"&&!u
         <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#B79CFF"></rect><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#fff"></rect><path d="M38 20 L32.6 20 Q30 20 31.6 18 L41.8 6 Q44 3.4 46.2 6 L56.4 18 Q58 20 55.4 20 L50 20 L50 51.5 Q50 56 45.5 56 L42.5 56 Q38 56 38 51.5 Z" fill="#FFC81E"></path></svg>
         <div>
           <b>Jejak TP Geografi</b>
-          <span>Geografi Tingkatan 1</span>
+          <span>Geografi Tingkatan 1 hingga 5</span>
         </div>
       </div>
       <div class="seg" id="segMod" role="group" aria-label="Tukar mod">
@@ -1246,7 +1246,7 @@ try{ var uD=new URL(location.href); if(uD.searchParams.get("demo")==="cikgu"&&!u
 (function(){
 "use strict";
 
-/* Geografi Tingkatan 1 DK 2027 (12 bab, 1.1 hingga 3.3). KSSM Tingkatan 2 ke atas belum ada: tambah dalam JUMLAH_BAB apabila banknya siap. */
+/* Geografi Tingkatan 1 DK 2027 (12 bab, 1.1 hingga 3.3) dan KSSM Tingkatan 2 hingga 5 (46 bab, 6 hentian setiap bab). */
 var JUMLAH_BAB={2:10,3:11,4:15,5:10};
 var BAB_TERSEDIA=[];
 Object.keys(JUMLAH_BAB).forEach(function(t){
@@ -1292,7 +1292,7 @@ function helaiKunci(b){
   if(kelas) isi+='<p><b>Beritahu cikgu awak.</b> Bila cikgu langgan, semua bab terbuka untuk satu kelas.</p>';
   else{
     isi+='<a class="btn penuh" href="https://naikgred.com/anak/papan/?'+(kel?"":"daftar=1&")+'langgan=1">Ibu bapa: '+hK+' setahun</a><small>5 anak, 8 subjek, semua bab</small>';
-    if(!kel) isi+='<a class="btn ghost penuh" href="?cikgu&naik='+(atas?"atas":"rendah")+'">Guru: '+hG+' setahun</a><small>Semua bab Geografi Tingkatan 1, 5 kelas</small>';
+    if(!kel) isi+='<a class="btn ghost penuh" href="?cikgu&naik='+(atas?"atas":"rendah")+'">Guru: '+hG+' setahun</a><small>Semua bab Geografi '+(atas?"Tingkatan 4–5":"Tingkatan 1–3")+', 5 kelas</small>';
     isi+='<small>Bayaran balik penuh dalam 7 hari.</small>';
   }
   h.innerHTML=isi+'<button type="button" class="pautan" data-tutup>Tutup</button></div>';
@@ -4075,14 +4075,14 @@ function cubaSebagaiMurid(){
 function kadNilai(){
   var p=el("div","panel demokad");
   var bd=el("div","panel-bd");
-  bd.appendChild(el("p","eyebrow","Pentaksiran bilik darjah · Geografi DK 2027"));
+  bd.appendChild(el("p","eyebrow","Pentaksiran bilik darjah · Geografi Tingkatan 1–5"));
   bd.appendChild(el("h3",null,"Rekod PBD Geografi yang dijana dengan segera"));
   bd.appendChild(el("p","qnote","Setiap bab menjadi satu perjalanan beberapa hentian, satu hentian bagi setiap Tahap Penguasaan. Murid jawab, cikgu dapat rekodnya."));
   var ul=el("ul","nilaisenarai");
   ["Cadangan TP setiap murid, cikgu yang tentukan TP akhir",
    "Grid diagnostik: soalan yang paling ramai murid gagal",
    "Ulasan PBD sedia untuk disalin ke SPPB",
-   "12 bab Geografi Tingkatan 1 DK 2027 (Bab 1 dan 2 percuma; Premium "+hargaKini("harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+")",
+   "58 bab Geografi Tingkatan 1 hingga 5, termasuk Tingkatan 1 DK 2027 (Bab 1-2 setiap tingkatan percuma; Premium Menengah Rendah atau Menengah Atas "+hargaKini("harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+")",
    "Murid log masuk dengan kod kelas dan PIN, tidak perlu akaun murid"
   ].forEach(function(t){ ul.appendChild(el("li",null,esc(t))); });
   bd.appendChild(ul);
@@ -4299,7 +4299,7 @@ function bukaWaNaikTaraf(kod){
 /* FPX bermasalah (bank gagal, tiada perbankan dalam talian): guru/ibu bapa
    WhatsApp nombor sokongan, dihantar DuitNow QR atau bayar TNG, kemudian
    Premium dibuka secara manual (jejak-tp-admin). Tiada caj FPX RM1. */
-var LABEL_BAYAR={rendah:"Premium Geografi Tingkatan 1 "+hargaKini("RM23","RM59"),atas:"Premium Menengah Atas (Tingkatan 4–5) "+hargaKini("RM23","RM59"),kelas:"Tambah 5 kelas RM23",keluarga:"Anak NaikGred Keluarga "+hargaKini("RM32","RM59"),panitia:"Pakej Panitia Sekolah"};
+var LABEL_BAYAR={rendah:"Premium Menengah Rendah (Tingkatan 1–3) "+hargaKini("RM23","RM59"),atas:"Premium Menengah Atas (Tingkatan 4–5) "+hargaKini("RM23","RM59"),kelas:"Tambah 5 kelas RM23",keluarga:"Anak NaikGred Keluarga "+hargaKini("RM32","RM59"),panitia:"Pakej Panitia Sekolah"};
 function bukaWaBayarManual(peringkat){
   var kel=peringkat==="keluarga";
   var mesej="Salam, saya "+(PROFIL&&PROFIL.nama||(kel?"ibu bapa":"cikgu"))+(!kel&&PROFIL&&PROFIL.sekolah?" dari "+PROFIL.sekolah:"")+
@@ -4391,7 +4391,7 @@ function semakBayaranKembali(cubaan){
     if(j.status==="berjaya"){
       NGPiksel(j.peringkat,SEMAK_BIL);
       try{ localStorage.removeItem("cn-bil"); localStorage.removeItem("cn-bil-p"); }catch(e){}
-      BAYAR_MESEJ={jenis:"berjaya",teks:/^panitia/.test(j.peringkat||"")?"✅ Terima kasih! Pakej panitia sudah aktif. Kod panitia ada di kad Pakej Panitia; beri kepada guru lain di sekolah cikgu.":j.peringkat==="keluarga"?"✅ Terima kasih! Anak NaikGred Keluarga sudah aktif. Semua bab Geografi Tingkatan 1 dibuka untuk anak anda.":j.peringkat==="kelas"?"✅ Terima kasih! 5 kelas tambahan sudah ditambah ke akaun cikgu. Resit dihantar ke e-mel cikgu.":"✅ Terima kasih! Bayaran berjaya dan Premium sudah aktif. Resit dihantar ke e-mel cikgu."};
+      BAYAR_MESEJ={jenis:"berjaya",teks:/^panitia/.test(j.peringkat||"")?"✅ Terima kasih! Pakej panitia sudah aktif. Kod panitia ada di kad Pakej Panitia; beri kepada guru lain di sekolah cikgu.":j.peringkat==="keluarga"?"✅ Terima kasih! Anak NaikGred Keluarga sudah aktif. Semua bab Geografi Tingkatan 1 hingga 5 dibuka untuk anak anda.":j.peringkat==="kelas"?"✅ Terima kasih! 5 kelas tambahan sudah ditambah ke akaun cikgu. Resit dihantar ke e-mel cikgu.":"✅ Terima kasih! Bayaran berjaya dan Premium sudah aktif. Resit dihantar ke e-mel cikgu."};
       return muatProfil();
     }
     if(j.status==="gagal"){ BAYAR_MESEJ={manual:1,jenis:"gagal",teks:"Bayaran tidak berjaya atau dibatalkan. Tiada caj dikenakan. Cuba lagi bila-bila masa."}; return; }
@@ -4426,7 +4426,7 @@ function niatNaikKini(){ try{ var n=JSON.parse(localStorage.getItem("jg-naik")||
 function hargaKini(awal,biasa){ return Date.now()<Date.parse("2027-01-01T00:00:00+08:00")?awal:biasa; }
 function kadNiat(n){
   var kel=n.p==="keluarga", d=el("div","niat-beli");
-  d.innerHTML='<b>'+(kel?"Anak NaikGred Keluarga":"Premium Geografi Tingkatan 1")+'</b><strong>'+(kel?hargaKini("RM32","RM59"):hargaKini("RM23","RM59"))+' setahun</strong>'+
+  d.innerHTML='<b>'+(kel?"Anak NaikGred Keluarga":n.p==="atas"?"Premium Menengah Atas (Tingkatan 4–5)":"Premium Menengah Rendah (Tingkatan 1–3)")+'</b><strong>'+(kel?hargaKini("RM32","RM59"):hargaKini("RM23","RM59"))+' setahun</strong>'+
     '<span>Daftar atau log masuk, kemudian terus ke halaman bayaran. Bayaran balik penuh dalam 7 hari. Tiada caj automatik.</span>';
   return d;
 }
@@ -4554,9 +4554,10 @@ function kadPremium(){
   bd.appendChild(el("h3",null,"Premium"));
   if(BAYAR_MESEJ) bd.appendChild(mesejBayar());
   bd.appendChild(el("p","note",hargaKini("Harga Early Bird RM23/tahun hingga 31 Dis 2026, dikunci setiap tahun selagi langganan tidak terputus. Mulai 1 Jan 2027: RM59.","RM59 setahun. Langganan Early Bird kekal RM23 setahun selagi tidak terputus.")+""));
-  bd.appendChild(barisPremium("Geografi · Tingkatan 1","Menengah Rendah",PROFIL.premiumRendah,PROFIL.premiumRendahTamat));
+  bd.appendChild(barisPremium("Menengah rendah · Tingkatan 1–3","Menengah Rendah",PROFIL.premiumRendah,PROFIL.premiumRendahTamat));
+  bd.appendChild(barisPremium("Menengah atas · Tingkatan 4–5","Menengah Atas",PROFIL.premiumAtas,PROFIL.premiumAtasTamat));
   bd.appendChild(kadKelas5());
-  var w=el("div"); w.appendChild(p); /* Pakej Panitia (T1-T5) dibuka apabila tingkatan lain siap. */ if(PANITIA.length) w.appendChild(kadPanitia());
+  var w=el("div"); w.appendChild(p); w.appendChild(kadPanitia());
   return w;
 }
 
@@ -4730,7 +4731,7 @@ function kadLangganKeluarga(){
   if(BAYAR_MESEJ) bd.appendChild(mesejBayar());
   if(PROFIL.premiumRendah||PROFIL.premiumAtas){
     bd.appendChild(el("h3",null,"Anak NaikGred Keluarga aktif"));
-    bd.appendChild(el("p","note","Semua bab Geografi Tingkatan 1 dibuka untuk anak anda sehingga "+tarikhPanjang(PROFIL.premiumRendahTamat||PROFIL.premiumAtasTamat)+"."));
+    bd.appendChild(el("p","note","Semua bab Geografi Tingkatan 1 hingga 5 dibuka untuk anak anda sehingga "+tarikhPanjang(PROFIL.premiumRendahTamat||PROFIL.premiumAtasTamat)+"."));
     return p;
   }
   var awal=Date.now()<new Date("2027-01-01T00:00:00+08:00").getTime();
@@ -4783,7 +4784,7 @@ function paneKeluarga(ak){
   var tpd=el("details","panel kel-semua");
   tpd.appendChild(el("summary",null,"Bagaimana markah dikira?"));
   tpd.appendChild(el("div","panel-bd",
-    '<p class="note">Setiap bab mempunyai 5 hentian. Markah ialah peratus jawapan betul dalam percubaan terbaik anak bagi hentian yang sudah dicuba.</p>'+(KP_BUKA?'<p class="note">Tingkatan 1 (2027) mempunyai 4 hentian. Hentian yang ada tugasan bertulis dinilai oleh cikgu, jadi hentian itu tidak dikira dalam markah.</p>':'')+
+    '<p class="note">Setiap bab Tingkatan 2 hingga 5 mempunyai 6 hentian. Markah ialah peratus jawapan betul dalam percubaan terbaik anak bagi hentian yang sudah dicuba.</p>'+(KP_BUKA?'<p class="note">Tingkatan 1 (2027) mempunyai 4 hentian. Hentian yang ada tugasan bertulis dinilai oleh cikgu, jadi hentian itu tidak dikira dalam markah.</p>':'')+
     '<p class="note"><b style="color:#0E8C7F">Cemerlang</b>: 80% ke atas · <b style="color:#6B9E3A">Baik</b>: 60% hingga 79% · <b style="color:#B8860B">Sederhana</b>: 40% hingga 59% · <b style="color:#C8102E">Perlu bantuan</b>: bawah 40%</p>'+
     '<p class="note"><b>2 daripada 5 hentian</b> bermaksud anak sudah mencuba dua hentian dalam bab itu. Hentian seterusnya lebih mencabar, jadi galakkan anak menamatkan kelima-lima hentian.</p>'+
     '<p class="note"><b>Belum</b> bermaksud anak sudah membuka bab itu tetapi belum menamatkan satu hentian pun.</p>'));
@@ -5036,7 +5037,7 @@ function pilihBabGuru(p){
   p.appendChild(w);
   if(ada_terkunci&&!premium&&untukKeluarga()) p.appendChild(el("span","note akan-datang-guru","\u{1F512} Akaun percuma membuka Bab 1 dan 2. Langgan Anak NaikGred untuk membuka semua bab."));
   else if(ada_terkunci&&!premium) p.appendChild(el("span","note akan-datang-guru",
-    "\u{1F512} Bab premium dikunci. Naik taraf "+hargaKini("pada harga Early Bird RM23/tahun (hingga 31 Dis)","dengan RM59/tahun")+" untuk buka semua bab Geografi Tingkatan 1."));
+    "\u{1F512} Bab premium dikunci. Naik taraf "+hargaKini("pada harga Early Bird RM23/tahun (hingga 31 Dis)","dengan RM59/tahun")+" untuk buka semua bab "+(tingKini<=3?"Menengah Rendah (T1-3)":"Menengah Atas (T4-5)")+"."));
 }
 
 /* ---------------- Satu kelas ---------------- */
@@ -5051,7 +5052,7 @@ function renderKelasGuru(){
   var dj=$("demoJalur"); dj.innerHTML=""; dj.classList.toggle("hidden",!k.contoh);
   if(k.contoh){
     dj.appendChild(el("p",null,"Kelas contoh dengan 6 murid rekaan. Beginilah rupa keputusan apabila murid cikgu menjawab."));
-    dj.appendChild(el("p","note","Bab 1-2 percuma. "+hargaKini("Harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+" untuk buka semua bab Geografi Tingkatan 1. "+
+    dj.appendChild(el("p","note","Bab 1-2 setiap tingkatan percuma. "+hargaKini("Harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+" untuk buka semua bab menengah rendah (T1-3) atau menengah atas (T4-5). "+
       '<a href="terma.html">Lihat terma dan harga</a>'));
     var bm=el("button","btn ghost sm"); bm.type="button"; bm.textContent="Cuba sebagai murid"; bm.onclick=cubaSebagaiMurid;
     dj.appendChild(bm);

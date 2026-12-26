@@ -9,10 +9,10 @@
    - halaman (navigasi): rangkaian dahulu (3 saat), jatuh balik ke cache
    - fail statik sama asal: cache dahulu, dikemas kini di latar (stale-while-revalidate)
    Tukar VERSI setiap kali fail app diterbitkan supaya cache lama dibuang. */
-const VERSI = "jg-2026-12-26a";
+const VERSI = "jg-2026-12-26b";
 const SHELL = [
   "./", "index.html", "math-ext.css", "fon/fon.css", "muzik.js", "akses.js",
-  "konfig.js", "bab-indeks.js?v=1", "bank-g1b21.js?v=1"
+  "konfig.js", "bab-indeks.js?v=2", "bank-g1b21.js?v=1"
 ];
 
 self.addEventListener("install", e => {
