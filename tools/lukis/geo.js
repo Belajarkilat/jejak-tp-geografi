@@ -171,6 +171,23 @@ function iklim(s){
   isi += A.laluan("M" + s.suhu.map((v, i) => A.bulat(x0 + W * (i + .5)) + " " + A.bulat(T(v))).join("L"), { warna: "merah", tebal: 2.4 }) + s.suhu.map((v, i) => A.bulatan(x0 + W * (i + .5), T(v), 2.6, { isi: "merah", garis: "merah" })).join("");
   return { isi, lebar: 300, tinggi: 184 };
 }
-const MOD = { pai, iklim, topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
+/* Keratan rentas: titik [[jarak 0-10, tinggi m]], tanda [{l, x}] diletak pada permukaan. */
+function rentas(s){
+  const x0 = 40, x1 = 286, a = 26, b = 150, X = v => x0 + v / 10 * (x1 - x0), Y = h => b - h / s.maks * (b - a), T = s.titik; let isi = A.teks(4, 13, "Ketinggian (m)", { saiz: 11.5, warna: "tinta" });
+  for(let g = 0; g <= 4; g++) isi += A.garis(x0, Y(s.maks / 4 * g), x1, Y(s.maks / 4 * g), { warna: "garis", tebal: 1 }) + A.teks(x0 - 5, Y(s.maks / 4 * g) + 4, String(s.maks / 4 * g), { saiz: 11, kanan: true, warna: "tinta2" });
+  isi += A.laluan("M" + X(T[0][0]) + " " + b + "L" + T.map(t => A.bulat(X(t[0])) + " " + A.bulat(Y(t[1]))).join("L") + "L" + X(T[T.length - 1][0]) + " " + b + "z", { isi: "darat", warna: "tinta", tebal: 1.8 });
+  const di = x => { for(let i = 1; i < T.length; i++) if(x <= T[i][0]) return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return T[T.length - 1][1]; };
+  (s.tanda || []).forEach(t => { isi += jw(t.l, cap(X(t.x), Y(di(t.x)) - 12, t.l)); });
+  isi += (s.hujung ? A.teks(x0, b + 18, s.hujung[0], { saiz: 12, tebal: true, warna: "tinta" }) + A.teks(x1, b + 18, s.hujung[1], { saiz: 12, kanan: true, tebal: true, warna: "tinta" }) : A.teks(x0, b + 18, "A", { saiz: 12, tengah: true, tebal: true, warna: "tinta" }) + A.teks(x1, b + 18, "B", { saiz: 12, tengah: true, tebal: true, warna: "tinta" }));
+  return { isi, lebar: 300, tinggi: 176 };
+}
+/* Piramid penduduk: baris [[kumpulan umur, % lelaki, % perempuan]] daripada tua ke muda. dua: [nama1, nama2] tidak diperlukan; satu piramid bagi satu rajah. */
+function piramid(s){
+  const c = 150, g = 24, m = 100 / s.maks; let y = 24, isi = A.teks(c - g - 50, 14, "Lelaki (%)", { saiz: 11.5, tengah: true, tebal: true, warna: "tinta" }) + A.teks(c + g + 50, 14, "Perempuan (%)", { saiz: 11.5, tengah: true, tebal: true, warna: "tinta" });
+  s.baris.forEach(([u, l, p]) => { isi += A.kotak(c - g - l * m, y, l * m, 20, { isi: "laut", garis: "tinta", bulat: 1 }) + A.kotak(c + g, y, p * m, 20, { isi: "merahLembut", garis: "tinta", bulat: 1 }) + A.teks(c, y + 14, u, { saiz: 11.5, tengah: true, warna: "tinta" });
+    isi += A.teks(c - g - l * m - 4, y + 14, String(l), { saiz: 11, kanan: true, warna: "tinta2" }) + A.teks(c + g + p * m + 4, y + 14, String(p), { saiz: 11, warna: "tinta2" }); y += 23; });
+  return { isi, lebar: 300, tinggi: y + 4 };
+}
+const MOD = { rentas, piramid, pai, iklim, topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
 function lukis(s){ if(!MOD[s.mod]) throw new Error("mod geo tidak dikenali: " + s.mod); const h = MOD[s.mod](s); return A.figura({ lebar: h.lebar, tinggi: h.tinggi, isi: h.isi, alt: s.alt, kapsyen: s.kapsyen }).replace("<figure class=\"figure\"", s.mod === "peta" ? '<figure class="figure peta"' : '<figure class="figure"'); }
 module.exports = { lukis, pusat, PETA };
