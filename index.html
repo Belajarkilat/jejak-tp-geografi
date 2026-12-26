@@ -1247,7 +1247,7 @@ try{ var uD=new URL(location.href); if(uD.searchParams.get("demo")==="cikgu"&&!u
 "use strict";
 
 /* Geografi Tingkatan 1 DK 2027 (12 bab, 1.1 hingga 3.3). KSSM Tingkatan 2 ke atas belum ada: tambah dalam JUMLAH_BAB apabila banknya siap. */
-var JUMLAH_BAB={};
+var JUMLAH_BAB={2:3};
 var BAB_TERSEDIA=[];
 Object.keys(JUMLAH_BAB).forEach(function(t){
   for(var i=1;i<=JUMLAH_BAB[t];i++) BAB_TERSEDIA.push("g"+t+"b"+i);
@@ -1379,7 +1379,10 @@ var DUNIA={
   g1b29:{warna:"#0F7B5F",lembut:"#D8F2EA",gelap:"#0A5442",ikon:"⛰️",hentian:["🥾", "🏞️", "🏔️", "🚧"],misi:"Jejaki muka bumi dari gunung hingga ke pantai."},
   g1b30:{warna:"#1F5FBF",lembut:"#DFE8FA",gelap:"#154285",ikon:"👨‍👩‍👧",hentian:["🧮", "🗺️", "🏙️", "🚆"],misi:"Kenal penduduk Malaysia dan tempat tinggal mereka."},
   g1b31:{warna:"#6B4BB0",lembut:"#EBE5F8",gelap:"#4A337A",ikon:"📈",hentian:["👶", "📈", "👵", "🤝"],misi:"Kaji mengapa bilangan penduduk berubah."},
-  g1b32:{warna:"#8A5A2B",lembut:"#F6EADC",gelap:"#5E3C1A",ikon:"🏘️",hentian:["🔭", "🏛️", "🌆", "♻️"],misi:"Bandingkan kampung dengan bandar dan urus sisanya."}
+  g1b32:{warna:"#8A5A2B",lembut:"#F6EADC",gelap:"#5E3C1A",ikon:"🏘️",hentian:["🔭", "🏛️", "🌆", "♻️"],misi:"Bandingkan kampung dengan bandar dan urus sisanya."},
+  g2b1:{warna:"#1971C2",lembut:"#DCEBFA",gelap:"#0F4A80",ikon:"📏",hentian:["📏","🔢","🧵","🔍","⚖️","🎒"],misi:"Tukar sentimeter pada peta kepada kilometer sebenar."},
+  g2b2:{warna:"#2B8A3E",lembut:"#DDF5E1",gelap:"#1B5E2A",ikon:"🗺️",hentian:["⛺","🔟","🎯","🌾","🧠","🏗️"],misi:"Baca peta topografi seperti seorang penyelamat."},
+  g2b3:{warna:"#5F3DC4",lembut:"#E8E2FB",gelap:"#40288C",ikon:"🌍",hentian:["🌍","🔭","🕰️","☀️","⚖️","🎬"],misi:"Ikut bumi berputar dan mengelilingi matahari."}
 };
 var DUNIA_ASAS={warna:"#8A5A2B",lembut:"#F6EADC",gelap:"#5E3C1A",ikon:"\u{1F4DC}",hentian:[],misi:"Lepasi enam hentian untuk menguasai bab ini."};
 function duniaBab(id){ return DUNIA[id||BAB_ID]||DUNIA_ASAS; }
