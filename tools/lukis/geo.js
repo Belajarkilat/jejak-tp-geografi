@@ -21,17 +21,20 @@ function pusat(d){
 }
 function peta(s){
   const K = PETA[s.kawasan]; if(!K) throw new Error("kawasan peta tidak dikenali: " + s.kawasan);
-  const skala = K.lebar / (K.b[2] - K.b[0]), xy = p => [(p[0] - K.b[0]) * skala, (K.b[3] - p[1]) * skala];
+  const skala = K.lebar / (K.b[2] - K.b[0]), Z = s.potong, f = Z ? 300 / ((Z[2] - Z[0]) * skala) : 1, lebar = Z ? 300 : K.lebar, tinggi = Z ? (Z[3] - Z[1]) * skala * f : K.tinggi; /* potong: [barat, selatan, timur, utara] membesarkan sebahagian peta */
+  const xy = p => Z ? [(p[0] - Z[0]) * skala * f, (Z[3] - p[1]) * skala * f] : [(p[0] - K.b[0]) * skala, (K.b[3] - p[1]) * skala];
   const tanda = {}; (s.tanda || []).forEach(t => { if(typeof t.di === "string"){ if(!K.wilayah[t.di]) throw new Error("tiada " + t.di + " dalam " + s.kawasan); tanda[t.di] = t; } });
-  let isi = A.kotak(0.5, 0.5, K.lebar - 1, K.tinggi - 1, { isi: "laut", garis: "garis", bulat: 10, tebal: 1 });
+  let isi = A.kotak(0.5, 0.5, lebar - 1, tinggi - 1, { isi: "laut", garis: "garis", bulat: 10, tebal: 1 });
+  if(Z) isi += `<svg x="0" y="0" width="${lebar}" height="${A.bulat(tinggi)}"><g transform="translate(${A.bulat(-(Z[0] - K.b[0]) * skala * f)} ${A.bulat(-(K.b[3] - Z[3]) * skala * f)}) scale(${A.bulat(f)})">`;
   if(K.jiran) isi += A.laluan(K.jiran, { isi: "kertas2", warna: "garis2", tebal: 0.6 });
   Object.keys(K.wilayah).forEach(n => { const so = (s.sorot || []).includes(n), t = tanda[n];
     isi += jw(t && s.tekan !== false ? t.label : null, A.laluan(K.wilayah[n], { isi: so ? "cap" : "darat", warna: s.kawasan === "dunia" ? (so ? "cap" : "darat") : "pantai", tebal: s.kawasan === "dunia" ? 0.4 : 0.9 })); });
+  if(Z) isi += "</g></svg>";
   (s.tanda || []).forEach(t => { const a = typeof t.di === "string" ? pusat(K.wilayah[t.di]) : xy(t.di), x = a[0] + (t.dx || 0), y = a[1] + (t.dy || 0);
     const garis = t.dx || t.dy ? A.garis(a[0], a[1], x, y, { warna: "tinta", tebal: 1 }) + A.bulatan(a[0], a[1], 2, { isi: "tinta", garis: "tinta" }) : "";
     isi += jw(s.tekan !== false ? t.label : null, garis + cap(x, y, t.label)); });
   (s.nama || []).forEach(t => { const a = xy(t.di); if (t.ke) { const k = xy(t.ke); isi += A.garis(a[0] + 20, a[1] - 3, k[0], k[1], { warna: "tinta3", tebal: 1 }); } isi += A.teks(a[0], a[1], t.l, { saiz: 11, tengah: true, warna: "tinta3" }); });
-  return { isi, lebar: K.lebar, tinggi: K.tinggi };
+  return { isi, lebar, tinggi: A.bulat(tinggi) };
 }
 const ARAH = [["U",0],["TL",45],["T",90],["TG",135],["S",180],["BD",225],["B",270],["BL",315]];
 function kompas(s){
@@ -148,7 +151,7 @@ function edar(s){
   isi += A.bulatan(c[0], c[1], 24, { isi: "cap", garis: "tinta", tebal: 1.4 }) + A.teks(c[0], c[1] + 42, "Matahari", { saiz: 12, tengah: true, tebal: true, warna: "tinta" });
   [["21 Mac", 150, 40], ["21 Jun", 38, 118], ["23 September", 150, 196], ["22 Disember", 262, 118]].forEach(([nama, x, y], i) => { const l = String(i + 1);
     isi += jw(l, A.garis(x - 10, y + 25, x + 10, y - 25, { warna: "tinta", tebal: 1.8 }) + A.bulatan(x, y, 17, { isi: "laut", garis: "tinta", tebal: 1.4 }) + A.garis(x - 15.5, y - 6.5, x + 15.5, y + 6.5, { warna: "merah", tebal: 1.8 }) + A.teks(x + 15, y - 22, "U", { saiz: 11.5, tebal: true, warna: "tinta" }));
-    const ly = i === 0 ? 15 : i === 2 ? 236 : 160; isi += s.nama === false ? jw(l, cap(x + (i === 0 || i === 2 ? -36 : 0), i === 0 || i === 2 ? y : 160, l)) : A.teks(i === 0 ? x - 26 : x, ly, nama, { saiz: 11.5, tengah: i !== 0, kanan: i === 0, tebal: true, warna: "tinta" }); });
+    const ly = i === 0 ? 15 : i === 2 ? 236 : 160; isi += s.nama === false ? jw(l, cap(x + (i === 0 || i === 2 ? -36 : 0), i === 0 || i === 2 ? y : 160, l)) : (i % 2 ? A.kotak(x - nama.length * 3.4, ly - 12, nama.length * 6.8, 17, { isi: "kertas", garis: "kertas", bulat: 3 }) : "") + A.teks(i === 0 ? x - 26 : x, ly, nama, { saiz: 11.5, tengah: i !== 0, kanan: i === 0, tebal: true, warna: "tinta" }); });
   isi += A.garis(238, 69, 214, 54, { warna: "merah", tebal: 2.6, panah: true });
   return { isi, lebar: 300, tinggi: 244 };
 }
