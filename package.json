@@ -1,0 +1,14 @@
+{
+  "name": "jejak-tp-geografi",
+  "private": true,
+  "description": "Jejak TP Geografi: pentaksiran bilik darjah KSSM Geografi, rangka kerja sama seperti Jejak TP Matematik",
+  "scripts": {
+    "bina": "node bina.js",
+    "gaya": "node tools/semak-gaya.js",
+    "uji": "node tools/uji-penuh.js g1b1 g1b2 g1b3 g1b4 g1b5 g1b6 g1b7 g1b8",
+    "semua": "npm run bina && npm run gaya"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

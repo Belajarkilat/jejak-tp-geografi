@@ -1,0 +1,16 @@
+.env
+node_modules/
+index-uji.html
+
+# nota dalaman dan dokumen kerajaan: kekal setempat
+SAMBUNG.md
+ARKITEKTUR.md
+dskp/
+promo/
+galeri.html
+*.log
+supabase/.temp/
+
+# Backend (SQL + edge functions) disimpan di repo private naikgred-sandaran - audit keselamatan 4 Dis 2026
+*.sql
+supabase/
