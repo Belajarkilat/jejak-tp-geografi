@@ -188,6 +188,35 @@ function piramid(s){
     isi += A.teks(c - g - l * m - 4, y + 14, String(l), { saiz: 11, kanan: true, warna: "tinta2" }) + A.teks(c + g + p * m + 4, y + 14, String(p), { saiz: 11, warna: "tinta2" }); y += 23; });
   return { isi, lebar: 300, tinggi: y + 4 };
 }
-const MOD = { rentas, piramid, pai, iklim, topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
+/* Graf berganda: { jenis:"bar"|"garis", x:["2022",...], siri:[{nama,data},{nama,data}], maks, y:"unit" }. Garis kedua putus-putus supaya tidak bergantung pada warna. */
+function ganda(s){
+  const x0 = 40, x1 = 292, a = 48, b = 168, n = s.x.length, W = (x1 - x0) / n, Y = v => b - v / s.maks * (b - a), wn = ["air", s.gaya === "bar" ? "cap" : "merah"]; let isi = A.teks(4, 38, s.y, { saiz: 11.5, warna: "tinta" });
+  s.siri.forEach((r, i) => { const x = 40 + i * 128; isi += (s.gaya === "bar" ? A.kotak(x, 6, 13, 13, { isi: wn[i], garis: "tinta", bulat: 2 }) : A.garis(x - 4, 12, x + 16, 12, { warna: wn[i], tebal: 2.6, putus: i ? "5 4" : null })) + A.teks(x + 20, 16, r.nama, { saiz: 11.5, warna: "tinta" }); });
+  for(let g = 0; g <= 4; g++) isi += A.garis(x0, Y(s.maks / 4 * g), x1, Y(s.maks / 4 * g), { warna: "garis", tebal: 1 }) + A.teks(x0 - 5, Y(s.maks / 4 * g) + 4, String(s.maks / 4 * g), { saiz: 11, kanan: true, warna: "tinta2" });
+  s.x.forEach((t, i) => { isi += A.teks(x0 + W * (i + .5), b + 17, t, { saiz: 11.5, tengah: true, warna: "tinta" }); });
+  s.siri.forEach((r, k) => { if(r.data.length !== n) throw new Error("ganda: bilangan data tidak sama dengan x");
+    if(s.gaya === "bar") r.data.forEach((v, i) => { isi += A.kotak(x0 + W * i + W * (k ? .51 : .15), Y(v), W * .34, b - Y(v), { isi: wn[k], garis: "tinta", bulat: 1 }); });
+    else { isi += A.laluan("M" + r.data.map((v, i) => A.bulat(x0 + W * (i + .5)) + " " + A.bulat(Y(v))).join("L"), { warna: wn[k], tebal: 2.6, putus: k ? "5 4" : null }); r.data.forEach((v, i) => { const x = x0 + W * (i + .5); isi += k ? A.kotak(x - 3.5, Y(v) - 3.5, 7, 7, { isi: "merah", garis: "merah", bulat: 0 }) : A.bulatan(x, Y(v), 3.8, { isi: "air", garis: "air" }); }); } });
+  isi += A.garis(x0, b, x1, b, { warna: "tinta", tebal: 1.4 });
+  return { isi, lebar: 300, tinggi: 194 };
+}
+/* Lakaran foto. panel: tiga jenis foto bersebelahan (1 aras bumi, 2 udara condong, 3 satelit). adegan: satu pandangan tegak dengan tanda. */
+function foto(s){
+  const g = (x, y, w, h, i) => A.kotak(x, y, w, h, { isi: i, garis: i, bulat: 0 });
+  if(s.gaya === "panel"){
+    const w = 92, h = 88, y = 8; let isi = ""; const X = i => 4 + i * 100;
+    let x = X(0); isi += jw("1", g(x, y, w, h, "laut") + A.laluan(`M${x} ${y + 58}L${x + 26} ${y + 26}L${x + 50} ${y + 50}L${x + 68} ${y + 34}L${x + w} ${y + 58}z`, { isi: "hijau", warna: "hijau", tebal: 1 }) + g(x, y + 57, w, h - 57, "darat") + A.kotak(x + 30, y + 46, 34, 26, { isi: "kertas", garis: "tinta", bulat: 1 }) + A.laluan(`M${x + 25} ${y + 47}L${x + 47} ${y + 30}L${x + 69} ${y + 47}z`, { isi: "merahLembut", warna: "tinta", tebal: 1.4 }) + A.kotak(x + 43, y + 58, 8, 14, { isi: "kuningLembut", garis: "tinta", bulat: 0 }));
+    x = X(1); isi += jw("2", g(x, y, w, h, "laut") + g(x, y + 16, w, h - 16, "darat") + A.laluan(`M${x + 52} ${y + 16}C${x + 40} ${y + 36} ${x + 78} ${y + 48} ${x + 56} ${y + h}L${x + 78} ${y + h}C${x + 92} ${y + 50} ${x + 50} ${y + 36} ${x + 56} ${y + 16}z`, { isi: "air", warna: "air", tebal: 1 }) + [[8, 28, 9], [24, 32, 10], [10, 48, 14], [31, 55, 15], [10, 68, 16]].map(([a, b, k]) => A.laluan(`M${x + a} ${y + b}l${k * .3} ${-k * .4}h${k}l${-k * .3} ${k * .4}z`, { isi: "merahLembut", warna: "tinta", tebal: 1 }) + A.kotak(x + a, y + b, k, k * .5, { isi: "kertas", garis: "tinta", bulat: 0 })).join(""));
+    x = X(2); isi += jw("3", g(x, y, w, h, "darat") + g(x, y, 34, 30, "hijau") + A.laluan(`M${x + 36} ${y}C${x + 60} ${y + 24} ${x + 16} ${y + 46} ${x + 44} ${y + h}`, { warna: "air", tebal: 5 }) + [0, 1, 2].map(i => [0, 1, 2].map(j => A.kotak(x + 58 + i * 10, y + 8 + j * 10, 6, 6, { isi: "tinta2", garis: "tinta2", bulat: 0 })).join("")).join("") + [0, 1].map(i => [0, 1].map(j => A.kotak(x + 56 + i * 16, y + 50 + j * 16, 15, 15, { isi: "kuningLembut", garis: "tinta2", bulat: 0 })).join("")).join(""));
+    [0, 1, 2].forEach(i => { isi += A.kotak(X(i), y, w, h, { garis: "tinta", bulat: 0 }) + cap(X(i) + w / 2, y + h + 14, String(i + 1)); });
+    return { isi, lebar: 300, tinggi: 124 };
+  }
+  let isi = g(0, 0, 300, 190, "darat") + A.laluan("M0 0H112C104 30 84 44 60 52C36 60 20 78 0 82z", { isi: "hijau", warna: "hijau", tebal: 1 }) + A.laluan("M232 0C246 40 226 80 240 118C248 146 236 170 244 190H300V0z", { isi: "laut", warna: "air", tebal: 1.5 }) + A.laluan("M0 126C40 100 70 142 116 120C158 100 184 134 238 116", { warna: "air", tebal: 7 }) + A.garis(150, 0, 150, 190, { warna: "tinta", tebal: 2.4 });
+  for(let i = 0; i < 5; i++) for(let j = 0; j < 4; j++) if(!(i === 2 && j > 0 && j < 3)) isi += A.kotak(162 + i * 13, 26 + j * 15, 8, 9, { isi: "tinta2", garis: "tinta2", bulat: 0 });
+  for(let i = 0; i < 4; i++) for(let j = 0; j < 2; j++) isi += A.kotak(18 + i * 28, 142 + j * 21, 27, 20, { isi: "kuningLembut", garis: "tinta2", bulat: 0 });
+  [["1", 42, 28], ["2", 78, 129], ["3", 192, 53], ["4", 74, 163], ["5", 272, 96]].forEach(([l, x, y]) => { isi += jw(l, cap(x, y, l)); });
+  return { isi, lebar: 300, tinggi: 190 };
+}
+const MOD = { ganda, foto, rentas, piramid, pai, iklim, topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
 function lukis(s){ if(!MOD[s.mod]) throw new Error("mod geo tidak dikenali: " + s.mod); const h = MOD[s.mod](s); return A.figura({ lebar: h.lebar, tinggi: h.tinggi, isi: h.isi, alt: s.alt, kapsyen: s.kapsyen }).replace("<figure class=\"figure\"", s.mod === "peta" ? '<figure class="figure peta"' : '<figure class="figure"'); }
 module.exports = { lukis, pusat, PETA };
