@@ -25,7 +25,7 @@ function peta(s){
   const xy = p => Z ? [(p[0] - Z[0]) * skala * f, (Z[3] - p[1]) * skala * f] : [(p[0] - K.b[0]) * skala, (K.b[3] - p[1]) * skala];
   const tanda = {}; (s.tanda || []).forEach(t => { if(typeof t.di === "string"){ if(!K.wilayah[t.di]) throw new Error("tiada " + t.di + " dalam " + s.kawasan); tanda[t.di] = t; } });
   let isi = A.kotak(0.5, 0.5, lebar - 1, tinggi - 1, { isi: "laut", garis: "garis", bulat: 10, tebal: 1 });
-  if(Z) isi += `<svg x="0" y="0" width="${lebar}" height="${A.bulat(tinggi)}"><g transform="translate(${A.bulat(-(Z[0] - K.b[0]) * skala * f)} ${A.bulat(-(K.b[3] - Z[3]) * skala * f)}) scale(${A.bulat(f)})">`;
+  if(Z) isi += `<svg x="0" y="0" width="${lebar}" height="${A.bulat(tinggi)}"><g transform="translate(${A.bulat(-(Z[0] - K.b[0]) * skala * f)} ${A.bulat(-(K.b[3] - Z[3]) * skala * f)}) scale(${f.toFixed(5)})">`;
   if(K.jiran) isi += A.laluan(K.jiran, { isi: "kertas2", warna: "garis2", tebal: 0.6 });
   Object.keys(K.wilayah).forEach(n => { const so = (s.sorot || []).includes(n), t = tanda[n];
     isi += jw(t && s.tekan !== false ? t.label : null, A.laluan(K.wilayah[n], { isi: so ? "cap" : "darat", warna: s.kawasan === "dunia" ? (so ? "cap" : "darat") : "pantai", tebal: s.kawasan === "dunia" ? 0.4 : 0.9 })); });
@@ -155,6 +155,22 @@ function edar(s){
   isi += A.garis(238, 69, 214, 54, { warna: "merah", tebal: 2.6, panah: true });
   return { isi, lebar: 300, tinggi: 244 };
 }
-const MOD = { topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
+/* Carta pai: bahagian [{ l, nama, nilai }]; petunjuk di sebelah kanan. sudut:true memaparkan darjah pada sektor. */
+function pai(s){
+  const w = ["cap", "darat", "lembayungLembut", "merahLembut", "laut", "hijauLembut"], c = 78, r = 68, jum = s.bahagian.reduce((a, b) => a + b.nilai, 0); let t = 0, isi = "";
+  s.bahagian.forEach((b, i) => { const a = b.nilai / jum * 2 * Math.PI, P = (q, u) => A.bulat(c + q * Math.sin(u)) + " " + A.bulat(c + 4 - q * Math.cos(u)), m = t + a / 2;
+    isi += jw(b.l, A.laluan(`M${c} ${c + 4}L${P(r, t)}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${P(r, t + a)}z`, { isi: w[i], warna: "tinta", tebal: 1.2 }) + cap(c + r * .66 * Math.sin(m), c + 4 - r * .66 * Math.cos(m), b.l));
+    const y = 26 + i * 27; isi += A.kotak(160, y - 10, 13, 13, { isi: w[i], garis: "tinta", bulat: 2 }) + A.teks(179, y + 1, b.l + " " + b.nama + (s.papar ? " " + b.nilai + s.papar : ""), { saiz: 11.5, warna: "tinta" }); t += a; });
+  return { isi, lebar: 300, tinggi: Math.max(160, 20 + s.bahagian.length * 27) };
+}
+/* Graf gabungan (graf iklim): bar hujan (paksi kiri, mm) dan garisan suhu (paksi kanan, darjah C). */
+function iklim(s){
+  const x0 = 40, x1 = 252, a = 26, b = 160, n = s.hujan.length, W = (x1 - x0) / n, H = v => b - v / s.hMaks * (b - a), T = v => b - v / 40 * (b - a); let isi = A.teks(4, 13, "Hujan (mm)", { saiz: 11.5, warna: "tinta" }) + A.teks(296, 13, "Suhu (°C)", { saiz: 11.5, kanan: true, warna: "merah" });
+  for(let g = 0; g <= 4; g++){ const y = b - g * (b - a) / 4; isi += A.garis(x0, y, x1, y, { warna: "garis", tebal: 1 }) + A.teks(x0 - 5, y + 4, String(s.hMaks / 4 * g), { saiz: 11, kanan: true, warna: "tinta2" }) + A.teks(x1 + 6, y + 4, String(g * 10), { saiz: 11, warna: "merah" }); }
+  s.hujan.forEach((v, i) => { isi += A.kotak(x0 + W * i + W * .17, H(v), W * .66, b - H(v), { isi: "air", garis: "air", bulat: 1 }) + A.teks(x0 + W * (i + .5), b + 16, ["J","F","M","A","M","J","J","O","S","O","N","D"][i], { saiz: 11.5, tengah: true, warna: "tinta" }); });
+  isi += A.laluan("M" + s.suhu.map((v, i) => A.bulat(x0 + W * (i + .5)) + " " + A.bulat(T(v))).join("L"), { warna: "merah", tebal: 2.4 }) + s.suhu.map((v, i) => A.bulatan(x0 + W * (i + .5), T(v), 2.6, { isi: "merah", garis: "merah" })).join("");
+  return { isi, lebar: 300, tinggi: 184 };
+}
+const MOD = { pai, iklim, topo, edar, jarak, peta, kompas, grid, denah, lakar, bumi, plat, pola, keratan };
 function lukis(s){ if(!MOD[s.mod]) throw new Error("mod geo tidak dikenali: " + s.mod); const h = MOD[s.mod](s); return A.figura({ lebar: h.lebar, tinggi: h.tinggi, isi: h.isi, alt: s.alt, kapsyen: s.kapsyen }).replace("<figure class=\"figure\"", s.mod === "peta" ? '<figure class="figure peta"' : '<figure class="figure"'); }
 module.exports = { lukis, pusat, PETA };

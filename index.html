@@ -1247,7 +1247,7 @@ try{ var uD=new URL(location.href); if(uD.searchParams.get("demo")==="cikgu"&&!u
 "use strict";
 
 /* Geografi Tingkatan 1 DK 2027 (12 bab, 1.1 hingga 3.3). KSSM Tingkatan 2 ke atas belum ada: tambah dalam JUMLAH_BAB apabila banknya siap. */
-var JUMLAH_BAB={2:10};
+var JUMLAH_BAB={2:10,3:11};
 var BAB_TERSEDIA=[];
 Object.keys(JUMLAH_BAB).forEach(function(t){
   for(var i=1;i<=JUMLAH_BAB[t];i++) BAB_TERSEDIA.push("g"+t+"b"+i);
@@ -1389,7 +1389,18 @@ var DUNIA={
   g2b7:{warna:"#A65F00",lembut:"#FBEBD3",gelap:"#6E3F00",ikon:"🐪",hentian:["🌏","🏜️","🌴","📊","💧","🏨"],misi:"Kembara dari Khatulistiwa hingga ke Tundra."},
   g2b8:{warna:"#1F5FBF",lembut:"#DFE8FA",gelap:"#154285",ikon:"🚄",hentian:["🚄","🧲","💼","🌫️","🛤️","🌉"],misi:"Naiki kereta api terpantas merentas Asia."},
   g2b9:{warna:"#B3261E",lembut:"#FBE2E0",gelap:"#7D1A15",ikon:"🌡️",hentian:["🌡️","🏭","💡","🧊","⚖️","🔋"],misi:"Cari punca bumi demam dan bantu menyejukkannya."},
-  g2b10:{warna:"#0F7B5F",lembut:"#D8F2EA",gelap:"#0A5442",ikon:"♻️",hentian:["🍃","🏷️","🚿","💰","🔎","🛠️"],misi:"Reka alat yang menjaga bumi."}
+  g2b10:{warna:"#0F7B5F",lembut:"#D8F2EA",gelap:"#0A5442",ikon:"♻️",hentian:["🍃","🏷️","🚿","💰","🔎","🛠️"],misi:"Reka alat yang menjaga bumi."},
+  g3b1:{warna:"#5B3FD6",lembut:"#E9E4FC",gelap:"#3E2A9A",ikon:"📊",hentian:["📋", "🌧️", "✏️", "🔍", "🎯", "🧠"],misi:"Tukar data mentah menjadi graf yang bercerita."},
+  g3b2:{warna:"#C24A00",lembut:"#FCE6D9",gelap:"#833200",ikon:"🥧",hentian:["🥧", "🎨", "🧮", "⚡", "🎯", "📣"],misi:"Potong data mengikut sudut yang tepat."},
+  g3b3:{warna:"#2E7D32",lembut:"#DFF2E0",gelap:"#1E5521",ikon:"🌿",hentian:["🌿", "⛰️", "🌵", "🧪", "⚖️", "🎨"],misi:"Cari sebab hidupan tinggal di tempatnya."},
+  g3b4:{warna:"#1B6B45",lembut:"#D9F0E4",gelap:"#11482E",ikon:"🌳",hentian:["🌳", "🗺️", "🌡️", "🌊", "🪓", "🍯"],misi:"Teroka rimba dari pantai hingga ke puncak."},
+  g3b5:{warna:"#A65F00",lembut:"#FBEBD3",gelap:"#6E3F00",ikon:"🐅",hentian:["🐅", "🔗", "🦏", "🐘", "🛡️", "📷"],misi:"Jadi renjer dan lindungi haiwan Malaysia."},
+  g3b6:{warna:"#7A5C00",lembut:"#F7EDCB",gelap:"#523E00",ikon:"⛏️",hentian:["🛢️", "♻️", "💧", "💵", "☀️", "💡"],misi:"Kenali harta negara dan gunakannya dengan bijak."},
+  g3b7:{warna:"#1F5FBF",lembut:"#DFE8FA",gelap:"#154285",ikon:"🏭",hentian:["🌾", "🏭", "🚢", "📊", "🧾", "🌱"],misi:"Ikut perjalanan barang dari sumber ke pengguna."},
+  g3b8:{warna:"#0F7B7B",lembut:"#D6F1F1",gelap:"#0A5353",ikon:"🌍",hentian:["🌵", "🏜️", "🍁", "🧭", "🌍", "🎬"],misi:"Bersafari dari Sahara hingga ke Siberia."},
+  g3b9:{warna:"#8A3FA0",lembut:"#F2E3F6",gelap:"#5E2A6D",ikon:"🤝",hentian:["🛢️", "⛏️", "⛽", "🤝", "⚖️", "🎙️"],misi:"Bantu dunia berkongsi sumber dengan adil."},
+  g3b10:{warna:"#386B1F",lembut:"#E3F1DA",gelap:"#264915",ikon:"🏞️",hentian:["🪵", "🌧️", "🏢", "🛰️", "🪴", "🏔️"],misi:"Urus hutan supaya terus hidup."},
+  g3b11:{warna:"#0F6FA8",lembut:"#DBEEF9",gelap:"#0A4B72",ikon:"♻️",hentian:["♻️", "🥫", "🛍️", "🍾", "📈", "🛠️"],misi:"Kurangkan, guna semula dan kitar semula."}
 };
 var DUNIA_ASAS={warna:"#8A5A2B",lembut:"#F6EADC",gelap:"#5E3C1A",ikon:"\u{1F4DC}",hentian:[],misi:"Lepasi enam hentian untuk menguasai bab ini."};
 function duniaBab(id){ return DUNIA[id||BAB_ID]||DUNIA_ASAS; }
